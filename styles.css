@@ -1,0 +1,590 @@
+/* ==========================================================
+   TOKENS
+   ========================================================== */
+:root {
+  --ink: #2B2B28;
+  --ink-soft: #58544c;
+  --paper: #F5F0E6;
+  --paper-shadow: #E3DBC8;
+  --line: #d8d0bb;
+  --green: #3D7A5B;
+  --green-soft: #e4efe8;
+  --red: #C1443C;
+  --red-soft: #f7e6e4;
+  --amber: #D98E3F;
+
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--ink);
+  font-family: var(--sans);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 40px rgba(0,0,0,0.4);
+}
+
+/* ==========================================================
+   TOPBAR
+   ========================================================== */
+.topbar {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 22px 20px 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sync-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #c9c3b4;
+}
+
+.sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  flex-shrink: 0;
+  transition: background 0.3s ease;
+}
+
+.sync-status.online .sync-dot {
+  background: #5fbf8f;
+}
+
+.sync-status.offline .sync-dot {
+  background: var(--red);
+}
+
+.brand-mark {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 15px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 6px 8px;
+  letter-spacing: 0.5px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.tagline {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: #c9c3b4;
+  font-family: var(--mono);
+}
+
+/* ==========================================================
+   WEEK NAV
+   ========================================================== */
+.week-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--paper);
+  border-bottom: 1px dashed var(--line);
+}
+
+.week-btn {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.week-btn:hover {
+  background: var(--paper-shadow);
+}
+
+.week-label {
+  text-align: center;
+  font-family: var(--mono);
+}
+
+#weekRange {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.today-link {
+  background: none;
+  border: none;
+  color: var(--green);
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 2px 0 0;
+  font-family: var(--sans);
+}
+
+/* ==========================================================
+   MAIN
+   ========================================================== */
+main {
+  flex: 1;
+  padding: 18px 16px 8px;
+}
+
+.section-heading {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--ink-soft);
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.count-badge {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  padding: 1px 7px;
+  border-radius: 20px;
+}
+
+/* ==========================================================
+   RECEIPT CARD (signature element)
+   ========================================================== */
+.receipt {
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 6px 18px rgba(43,43,40,0.12);
+  margin-bottom: 26px;
+  position: relative;
+}
+
+.receipt-inner {
+  padding: 20px 18px 16px;
+  font-family: var(--mono);
+}
+
+.receipt-line {
+  margin: 0;
+  font-size: 13px;
+}
+
+.receipt-title {
+  text-align: center;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.receipt-divider {
+  border-top: 1px solid var(--ink);
+  opacity: 0.15;
+  margin: 12px 0;
+}
+
+.receipt-divider.dashed {
+  border-top-style: dashed;
+}
+
+.goal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.goal-row label {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.goal-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+
+.goal-input-wrap span {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.goal-input-wrap input {
+  border: none;
+  background: none;
+  width: 80px;
+  font-family: var(--mono);
+  font-size: 13px;
+  text-align: right;
+  color: var(--ink);
+}
+
+.goal-input-wrap input:focus { outline: none; }
+
+.gauge-wrap {
+  margin-top: 14px;
+}
+
+.gauge-track {
+  height: 10px;
+  background: var(--paper-shadow);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.gauge-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--green);
+  border-radius: 20px;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+.gauge-fill.over {
+  background: var(--red);
+}
+
+.gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+
+.category-breakdown {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cat-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.cat-name {
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.cat-leader {
+  flex: 1;
+  border-bottom: 1px dotted var(--line);
+  margin-bottom: 3px;
+}
+
+.cat-value {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.cat-empty {
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+/* torn paper edge */
+.receipt-tear {
+  height: 14px;
+  background:
+    linear-gradient(-45deg, #fffdf8 8px, transparent 0) 0 4px,
+    linear-gradient(45deg, #fffdf8 8px, transparent 0) 0 4px;
+  background-size: 16px 20px;
+  background-repeat: repeat-x;
+  background-color: transparent;
+  filter: drop-shadow(0 4px 4px rgba(43,43,40,0.10));
+}
+
+/* ==========================================================
+   ADD EXPENSE FORM
+   ========================================================== */
+.add-expense {
+  margin-bottom: 28px;
+}
+
+.expense-form {
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.field label {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 9px 10px;
+  font-size: 14.5px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.field-row {
+  display: flex;
+  gap: 10px;
+}
+
+.amount-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 0 10px;
+  background: var(--paper);
+}
+
+.amount-wrap span {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+}
+
+.amount-wrap input {
+  border: none;
+  background: none;
+  padding: 9px 0;
+  flex: 1;
+  font-family: var(--mono);
+  font-size: 14.5px;
+}
+
+.amount-wrap input:focus { outline: none; }
+
+.btn-add {
+  margin-top: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: 7px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-add:hover { background: #44413a; }
+.btn-add:active { transform: scale(0.98); }
+
+/* ==========================================================
+   HISTORY / ENTRY LIST
+   ========================================================== */
+.history {
+  margin-bottom: 20px;
+}
+
+.entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.entry-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.entry-cat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.entry-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.entry-desc {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.entry-meta {
+  font-size: 11px;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+}
+
+.entry-amount {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.entry-delete {
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 6px;
+  line-height: 1;
+}
+
+.entry-delete:hover {
+  color: var(--red);
+}
+
+.empty-state {
+  display: none;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  padding: 24px 10px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+.empty-state.visible {
+  display: block;
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+.app-footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 11px;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+}
+
+/* ==========================================================
+   TOAST
+   ========================================================== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-family: var(--mono);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 50;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+@media (max-width: 360px) {
+  .field-row { flex-direction: column; }
+}
